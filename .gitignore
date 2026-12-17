@@ -44,6 +44,8 @@ tmp/
 appendonly.aof
 
 # 本地配置及凭据
+.env
+.env.secrets
 .env.local
 .env.*.local
 *.local
@@ -61,5 +63,7 @@ application-secrets.yml
 *.jks
 *.keystore
 
-# 上游受版本控制的 Vite 开发模式配置
+# 上游受版本控制的 Vite 环境配置
+!/apps/admin-web/.env
+!/apps/mobile/env/.env
 !/apps/admin-web/.env.local

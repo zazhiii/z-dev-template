@@ -29,7 +29,7 @@ z-dev-template/
 | --- | --- | --- |
 | 后端（待导入） | RuoYi-Vue-Pro `v2026.11(jdk17/21)`，Spring Boot 3.5.16、MyBatis-Plus 3.5.18.1 | 推荐 JDK 21，候选 POM 的编译目标为 17。Maven 3.9，常用本地依赖为 MySQL 和 Redis |
 | 管理端 | `v2026.11`，Vue 3.5.41、Element Plus 2.14.4、Vite 8.2.1、TypeScript 6.0.3 | Node.js `^22.22.1 \|\| >=24.11.0`，pnpm 固定为 `10.28.0` |
-| 移动端 | `v2026.11`，unibest 4.1.0、UniApp `3.0.0-4070620250821001`、Vue 3、Vite 5.2.8、Wot UI | Node.js ≥20，pnpm 固定为 `10.10.0`。微信小程序用微信开发者工具预览，App 原生调试与打包参考官方 HBuilderX 流程 |
+| 移动端 | `v2026.11`，unibest 4.1.0、UniApp `3.0.0-4070620250821001`、Vue 3.4.21、Vite 5.2.8、TypeScript 5.8.3、Wot UI 2.2.0 | Node.js ≥20，pnpm 固定为 `10.10.0`。微信小程序用微信开发者工具预览，App 原生调试与打包参考官方 HBuilderX 流程 |
 
 两套前端可共用 Node.js 24.11 或更高的 24.x 版本。以下命令假定在进入各应用后，`pnpm` 会按该应用的 `packageManager` 使用指定版本，例如通过已启用的 Corepack。使用 `pnpm --version` 确认。管理仓库需要带 `git subtree` 的 Git。
 
