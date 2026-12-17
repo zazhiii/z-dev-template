@@ -13,7 +13,7 @@ z-dev-template/
 ├── apps/
 │   ├── backend/           # RuoYi-Vue-Pro Java 后端
 │   ├── admin-web/         # Vue3 + Element Plus 管理端
-│   ├── mobile/            # UniApp 管理移动端
+│   ├── admin-uniapp/      # UniApp 管理移动端
 │   └── mall-uniapp/       # UniApp 商城用户端
 ├── docs/
 │   ├── architecture.md
@@ -53,7 +53,7 @@ pnpm build:prod
 
 ## UniApp 管理移动端
 
-在 `apps/mobile` 执行。上游 `prepare` 含 `git init`。安装时跳过生命周期，再单独重建上游允许构建的依赖和初始化基础文件。其余开发和构建脚本沿用上游。
+在 `apps/admin-uniapp` 执行。上游 `prepare` 含 `git init`。安装时跳过生命周期，再单独重建上游允许构建的依赖和初始化基础文件。其余开发和构建脚本沿用上游。
 
 ```powershell
 pnpm install --frozen-lockfile --ignore-scripts

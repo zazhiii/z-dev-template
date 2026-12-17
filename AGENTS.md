@@ -1,6 +1,6 @@
 # 模板协作规范
 
-- 本项目通过根目录 Git 仓库管理 Monorepo。`apps/backend` 是 RuoYi-Vue-Pro Java 后端，`apps/admin-web` 是 Vue3 管理端，`apps/mobile` 是 UniApp 管理移动端，`apps/mall-uniapp` 是 UniApp 商城用户端。后续如新增原生 Android 工程，使用独立的 `apps/android`。
+- 本项目通过根目录 Git 仓库管理 Monorepo。`apps/backend` 是 RuoYi-Vue-Pro Java 后端，`apps/admin-web` 是 Vue3 管理端，`apps/admin-uniapp` 是 UniApp 管理移动端，`apps/mall-uniapp` 是 UniApp 商城用户端。后续如新增原生 Android 工程，使用独立的 `apps/android`。
 - 各端独立管理依赖、构建和发布。从对应应用目录执行命令，使用应用已有的工具、锁文件和配置。
 - 跨端需求同时核对后端与相关客户端。接口有改动时检查使用该接口的调用点和类型，以及登录、租户、权限和错误处理。数据库变更需随代码提交相应 SQL 脚本。
 - 优先复用官方模块、基础设施、公共组件和请求封装。把变更控制在任务范围内，避免无关重构或未经授权的依赖升级。

@@ -11,7 +11,7 @@ coverage/
 *.tsbuildinfo
 /apps/backend/build/
 /apps/admin-web/output/
-/apps/mobile/output/
+/apps/admin-uniapp/output/
 
 # 编辑器、系统文件与临时数据
 .idea/
@@ -65,6 +65,6 @@ application-secrets.yml
 
 # 上游受版本控制的 Vite 环境配置
 !/apps/admin-web/.env
-!/apps/mobile/env/.env
+!/apps/admin-uniapp/env/.env
 !/apps/mall-uniapp/.env
 !/apps/admin-web/.env.local

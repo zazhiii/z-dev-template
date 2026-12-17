@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- | --- |
 | `apps/backend` | `upstream-backend` | [YunaiV/ruoyi-vue-pro](https://github.com/YunaiV/ruoyi-vue-pro.git) | [`v2026.11(jdk17/21)`](https://github.com/YunaiV/ruoyi-vue-pro/releases/tag/v2026.11%28jdk17%2F21%29) | `2601c832abc997d86879f6901dcaaadd0aa65810` | 已导入 |
 | `apps/admin-web` | `upstream-web` | [yudaocode/yudao-ui-admin-vue3](https://github.com/yudaocode/yudao-ui-admin-vue3.git) | [`v2026.11`](https://github.com/yudaocode/yudao-ui-admin-vue3/releases/tag/v2026.11) | `09932226b1a2350dabbbad4b2e9ea52855a1d86d` | 已导入 |
-| `apps/mobile` | `upstream-mobile` | [yudaocode/yudao-ui-admin-uniapp](https://github.com/yudaocode/yudao-ui-admin-uniapp.git) | [`v2026.11`](https://github.com/yudaocode/yudao-ui-admin-uniapp/releases/tag/v2026.11) | `9bca64d962c46c393436c3411e29b31d8220de70` | 已导入 |
+| `apps/admin-uniapp` | `upstream-mobile` | [yudaocode/yudao-ui-admin-uniapp](https://github.com/yudaocode/yudao-ui-admin-uniapp.git) | [`v2026.11`](https://github.com/yudaocode/yudao-ui-admin-uniapp/releases/tag/v2026.11) | `9bca64d962c46c393436c3411e29b31d8220de70` | 已导入 |
 | `apps/mall-uniapp` | `upstream-mall` | [yudaocode/yudao-mall-uniapp](https://github.com/yudaocode/yudao-mall-uniapp.git) | [`v2026.11`](https://github.com/yudaocode/yudao-mall-uniapp/releases/tag/v2026.11) | `40471d1b34796116037f6023c894d5116cff627a` | 已导入 |
 
 ## 兼容性与限制
@@ -29,6 +29,6 @@
    git -c remote.upstream-web.tagOpt=--no-tags subtree pull --prefix=apps/admin-web upstream-web $ref --squash
    ```
 
-   后端使用 `apps/backend` 和 `upstream-backend`，管理移动端使用 `apps/mobile` 和 `upstream-mobile`，商城用户端使用 `apps/mall-uniapp` 和 `upstream-mall`。多个上游的 Tag 可能同名，按 Remote 核对 SHA，并避免自动导入 Tag。
+   后端使用 `apps/backend` 和 `upstream-backend`，管理移动端使用 `apps/admin-uniapp` 和 `upstream-mobile`，商城用户端使用 `apps/mall-uniapp` 和 `upstream-mall`。多个上游的 Tag 可能同名，按 Remote 核对 SHA，并避免自动导入 Tag。
 3. 解决冲突，检查数据库脚本、API、依赖、锁文件和配置变化，同时复查相关应用的兼容性及上游敏感配置。运行受影响应用的构建和测试，具备环境后完成必要联调。
 4. 更新上表、兼容性说明与 `CHANGELOG.md`。经维护者确认后合并至 `main`。合并方式须保留上游分支的 subtree 合并提交和 trailer，不要对整个更新分支做 squash merge 或 rebase。验证后按需创建独立的 `template-vX.Y.Z` Tag。

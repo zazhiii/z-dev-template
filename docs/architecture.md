@@ -1,9 +1,9 @@
 # 工程架构
 
 ```text
-Vue3 管理端（apps/admin-web） ───── /admin-api ─┐
-UniApp 管理端（apps/mobile） ────── /admin-api ─┼─ RuoYi-Vue-Pro（apps/backend）→ MySQL / Redis
-UniApp 商城端（apps/mall-uniapp） ─── /app-api ──┘
+Vue3 管理端（apps/admin-web） ─────── /admin-api ─┐
+UniApp 管理端（apps/admin-uniapp） ── /admin-api ─┼─ RuoYi-Vue-Pro（apps/backend）→ MySQL / Redis
+UniApp 商城端（apps/mall-uniapp） ───── /app-api ──┘
 ```
 
 - Web 管理端提供桌面管理界面。Axios 层统一处理访问令牌、租户请求头和响应，API 定义在 `src/api`。
