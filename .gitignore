@@ -66,4 +66,5 @@ application-secrets.yml
 # 上游受版本控制的 Vite 环境配置
 !/apps/admin-web/.env
 !/apps/mobile/env/.env
+!/apps/mall-uniapp/.env
 !/apps/admin-web/.env.local

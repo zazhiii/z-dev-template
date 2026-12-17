@@ -12,6 +12,7 @@ $upstreams = [ordered]@{
     'upstream-backend' = 'https://github.com/YunaiV/ruoyi-vue-pro.git'
     'upstream-web' = 'https://github.com/yudaocode/yudao-ui-admin-vue3.git'
     'upstream-mobile' = 'https://github.com/yudaocode/yudao-ui-admin-uniapp.git'
+    'upstream-mall' = 'https://github.com/yudaocode/yudao-mall-uniapp.git'
 }
 
 $remoteNames = & $git -C $repoRoot remote
