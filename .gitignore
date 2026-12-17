@@ -1,0 +1,65 @@
+# 构建产物与依赖
+target/
+.flattened-pom.xml
+.gradle/
+node_modules/
+.pnpm-store/
+dist/
+dist-*/
+unpackage/
+coverage/
+*.tsbuildinfo
+/apps/backend/build/
+/apps/admin-web/output/
+/apps/mobile/output/
+
+# 编辑器、系统文件与临时数据
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.history/
+.hbuilderx/
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+*.log
+logs/
+tmp/
+
+# 此模板约定的本地部署数据
+/deploy/data/
+/deploy/volumes/
+/deploy/mysql-data/
+/deploy/redis-data/
+/deploy/minio-data/
+*.db
+*.sqlite
+*.sqlite3
+*.rdb
+appendonly.aof
+
+# 本地配置及凭据
+.env.local
+.env.*.local
+*.local
+application-my.yaml
+application-my.yml
+application-secrets.yaml
+application-secrets.yml
+/secrets/
+/deploy/secrets/
+*.key
+*.pem
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# 上游受版本控制的 Vite 开发模式配置
+!/apps/admin-web/.env.local
