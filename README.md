@@ -1,6 +1,6 @@
 # 全栈开发模板
 
-基于 RuoYi-Vue-Pro 的可复用 Monorepo。两套管理前端共享同一套后端接口，各应用保留自己的源码布局和构建工具。后端已选定候选发行版，待官方源码中的疑似凭据核查后导入。当前可以构建前端，联调需要另行提供对应后端。
+基于 RuoYi-Vue-Pro 的可复用 Monorepo。两套管理前端共享同一套后端接口，各应用保留自己的源码布局和构建工具。后端、管理端和移动端通过 Git Subtree 纳入同一仓库。
 
 ```text
 z-dev-template/
@@ -11,6 +11,7 @@ z-dev-template/
 ├── README.md
 ├── CHANGELOG.md
 ├── apps/
+│   ├── backend/           # RuoYi-Vue-Pro Java 后端
 │   ├── admin-web/         # Vue3 + Element Plus 管理端
 │   └── mobile/            # UniApp 管理移动端
 ├── docs/
@@ -27,7 +28,7 @@ z-dev-template/
 
 | 应用 | 基线 | 开发环境 |
 | --- | --- | --- |
-| 后端（待导入） | RuoYi-Vue-Pro `v2026.11(jdk17/21)`，Spring Boot 3.5.16、MyBatis-Plus 3.5.18.1 | 推荐 JDK 21，候选 POM 的编译目标为 17。Maven 3.9，常用本地依赖为 MySQL 和 Redis |
+| 后端 | RuoYi-Vue-Pro `v2026.11(jdk17/21)`，Spring Boot 3.5.16、MyBatis-Plus 3.5.18.1 | 推荐 JDK 21，POM 的编译目标为 17。Maven 3.9，常用本地依赖为 MySQL 和 Redis |
 | 管理端 | `v2026.11`，Vue 3.5.41、Element Plus 2.14.4、Vite 8.2.1、TypeScript 6.0.3 | Node.js `^22.22.1 \|\| >=24.11.0`，pnpm 固定为 `10.28.0` |
 | 移动端 | `v2026.11`，unibest 4.1.0、UniApp `3.0.0-4070620250821001`、Vue 3.4.21、Vite 5.2.8、TypeScript 5.8.3、Wot UI 2.2.0 | Node.js ≥20，pnpm 固定为 `10.10.0`。微信小程序用微信开发者工具预览，App 原生调试与打包参考官方 HBuilderX 流程 |
 
@@ -60,12 +61,12 @@ pnpm build:h5
 
 `pnpm dev:mp` 和 `pnpm build:mp` 对应微信小程序，在微信开发者工具中打开对应的 `dist/dev/mp-weixin` 或 `dist/build/mp-weixin`。`pnpm dev:app` 和 `pnpm build:app` 对应 App。移动环境文件位于 `env/`，API 变量为 `VITE_SERVER_BASEURL`，默认同管理端。真机使用设备可访问的后端地址，并按平台要求配置域名和 App ID。 [官方前端启动指南](https://doc.iocoder.cn/quick-start-front/)
 
-## 后端（导入后的操作）
+## 后端
 
 从 `apps/backend` 执行。根据上游 `application-local.yaml` 准备开发库和 Redis。使用 MySQL 时导入 `sql/mysql/ruoyi-vue-pro.sql` 与 `sql/mysql/quartz.sql`，连接信息通过外部配置或环境变量提供。
 
 ```powershell
-mvn -pl yudao-server -am package '-DskipTests'
+mvn -pl yudao-server -am package '-Dmaven.test.skip=true'
 java -jar yudao-server/target/yudao-server.jar --spring.profiles.active=local
 ```
 
@@ -73,7 +74,7 @@ java -jar yudao-server/target/yudao-server.jar --spring.profiles.active=local
 
 ## Git 与新业务仓库
 
-两套前端用 `git subtree --squash` 导入。模板在 `main` 维护稳定版本，用 `template-vX.Y.Z` 独立发布。克隆后运行 `powershell -NoProfile -File .\scripts\setup-upstream.ps1` 配置官方 Remote。详见 [上游版本与更新](docs/upstream.md) 和 [分支与开发流程](docs/development.md)。
+三个应用用 `git subtree --squash` 导入。模板在 `main` 维护稳定版本，用 `template-vX.Y.Z` 独立发布。克隆后运行 `powershell -NoProfile -File .\scripts\setup-upstream.ps1` 配置官方 Remote。详见 [上游版本与更新](docs/upstream.md) 和 [分支与开发流程](docs/development.md)。
 
 首个模板 Tag 发布后，以下流程从指定版本创建业务仓库并保留共同 Git 历史。请替换示例仓库地址和 Tag，业务仓库应已由其所有者创建。
 
