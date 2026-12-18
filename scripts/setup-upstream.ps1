@@ -11,13 +11,37 @@ if ($LASTEXITCODE -ne 0 -or [IO.Path]::GetFullPath($topLevel) -ne [IO.Path]::Get
 $upstreams = [ordered]@{
     'upstream-backend' = 'https://github.com/YunaiV/ruoyi-vue-pro.git'
     'upstream-web' = 'https://github.com/yudaocode/yudao-ui-admin-vue3.git'
-    'upstream-mobile' = 'https://github.com/yudaocode/yudao-ui-admin-uniapp.git'
+    'upstream-admin-uniapp' = 'https://github.com/yudaocode/yudao-ui-admin-uniapp.git'
     'upstream-mall' = 'https://github.com/yudaocode/yudao-mall-uniapp.git'
 }
 
 $remoteNames = & $git -C $repoRoot remote
 if ($LASTEXITCODE -ne 0) {
     throw '读取 Git Remote 列表失败。'
+}
+
+# 兼容旧版模板中已配置的管理移动端 Remote。
+$legacyName = 'upstream-mobile'
+$adminName = 'upstream-admin-uniapp'
+if ($legacyName -cin $remoteNames) {
+    if ($adminName -cin $remoteNames) {
+        Write-Warning "两个管理移动端 Remote 均已存在，保留 $legacyName，后续使用 $adminName。"
+    } else {
+        $legacyUrls = @(& $git -C $repoRoot config --get-all "remote.$legacyName.url")
+        if ($LASTEXITCODE -gt 1) {
+            throw "读取 $legacyName 的地址失败。"
+        }
+        if ($legacyUrls.Count -eq 1 -and $legacyUrls[0] -ceq $upstreams[$adminName]) {
+            & $git -C $repoRoot remote rename $legacyName $adminName
+            if ($LASTEXITCODE -ne 0) {
+                throw "将 $legacyName 重命名为 $adminName 失败。"
+            }
+            Write-Host "已将 $legacyName 重命名为 $adminName"
+            $remoteNames = @($remoteNames -cne $legacyName) + $adminName
+        } else {
+            Write-Warning "$legacyName 的地址与官方地址不同，保留该 Remote 并配置 $adminName。"
+        }
+    }
 }
 
 foreach ($name in $upstreams.Keys) {

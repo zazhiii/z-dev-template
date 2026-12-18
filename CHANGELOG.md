@@ -7,4 +7,4 @@
 - 配置官方 Git Remote、跨平台换行规则和本地产物忽略规则。
 - 新增开发、架构、上游同步和 Agent 协作文档，以及可重复执行的 Windows Remote 配置脚本。
 - 记录后端上游源码中的疑似硬编码凭据及发布前核查事项。
-- UniApp 管理移动端目录改为 `apps/admin-uniapp`，沿用 `upstream-mobile` 和当前官方基线。
+- UniApp 管理移动端目录改为 `apps/admin-uniapp`，对应 Remote 更名为 `upstream-admin-uniapp`，沿用当前官方基线。
