@@ -32,11 +32,9 @@ logs/
 tmp/
 
 # 此模板约定的本地部署数据
-/deploy/data/
-/deploy/volumes/
-/deploy/mysql-data/
-/deploy/redis-data/
-/deploy/minio-data/
+/deploy/data/minio
+/deploy/data/postgres
+/deploy/data/redis
 *.db
 *.sqlite
 *.sqlite3
